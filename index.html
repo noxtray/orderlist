@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOXTRAY 專輯與應援賣場總覽</title>
+    <style>
+        /* 基本樣式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 標題 */
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+        }
+
+        /* 搜尋框 */
+        #search-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        #search-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        /* 卡片網格 */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* 個人卡片 */
+        .person-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .person-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .person-card h2 {
+            margin-top: 0;
+            color: #3498db;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+
+        /* 訂單列表 */
+        .person-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .person-card li {
+            margin-bottom: 12px;
+        }
+
+        .person-card a {
+            text-decoration: none;
+            color: #2980b9;
+            background-color: #ecf0f1;
+            padding: 8px 12px;
+            border-radius: 5px;
+            display: block;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .person-card a:hover {
+            background-color: #3498db;
+            color: #fff;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>NOXTRAY 專輯與應援賣場總覽</h1>
+        <input type="text" id="search-input" placeholder="輸入您的DC暱稱快速尋找...">
+
+        <div class="grid-container" id="card-container">
+            <!-- 資料會動態插入這裡 -->
+        </div>
+    </div>
+
+    <script>
+        const data = [
+            { nickname: "_1632_", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 210 },
+            { nickname: "［囚禁之皇］E人大使", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 330 },
+            { nickname: "2Y", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 293 },
+            { nickname: "子語", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 252 },
+            { nickname: "子語", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 169 },
+            { nickname: "小夜", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 262 },
+            { nickname: "小夜", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 239 },
+            { nickname: "小炸物", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 294 },
+            { nickname: "小熊寶", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 369 },
+            { nickname: "小熊寶", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 396 },
+            { nickname: "小熊寶", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "小憶", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 267 },
+            { nickname: "小寶貝💗 | omg蒔宮大人", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 330 },
+            { nickname: "小寶貝💗 | omg蒔宮大人", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 169 },
+            { nickname: "心", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 268 },
+            { nickname: "心", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 300 },
+            { nickname: "心碎小鼠", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 478 },
+            { nickname: "叫我嵐大", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 157 },
+            { nickname: "吟雪", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 169 },
+            { nickname: "吟雪", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 347 },
+            { nickname: "吳月月", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 169 },
+            { nickname: "沐小傘", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 273 },
+            { nickname: "沐小傘", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 169 },
+            { nickname: "金金", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 267 },
+            { nickname: "阿玖", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 294 },
+            { nickname: "阿苑苑", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 398 },
+            { nickname: "阿苑苑", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 99 },
+            { nickname: "雨晴", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 169 },
+            { nickname: "咩谷", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 385 },
+            { nickname: "映心", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 198 },
+            { nickname: "映心", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 210 },
+            { nickname: "昭日", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 99 },
+            { nickname: "是云不是雲", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 309 },
+            { nickname: "是云不是雲", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 99 },
+            { nickname: "是泥馬耶", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 164 },
+            { nickname: "柒", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 477 },
+            { nickname: "柒", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 268 },
+            { nickname: "柔柔", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 532 },
+            { nickname: "柔柔", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 437 },
+            { nickname: "若雪･*･:≡(　ε:)", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "香香的KT", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 169 },
+            { nickname: "海膽/鐮", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "海膽/鐮", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 257 },
+            { nickname: "神奈", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "荒野流転", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 210 },
+            { nickname: "唯禎", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 516 },
+            { nickname: "唯禎", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 408 },
+            { nickname: "商七", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 294 },
+            { nickname: "啊宛宛", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 210 },
+            { nickname: "啊宛宛", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 99 },
+            { nickname: "悠祤", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 283 },
+            { nickname: "悠祤", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "莎賓", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 239 },
+            { nickname: "莫納", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 268 },
+            { nickname: "莫莫", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 294 },
+            { nickname: "莫莫", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 169 },
+            { nickname: "鹿丸子", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 525 },
+            { nickname: "鹿丸子", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 99 },
+            { nickname: "鹿鹿 𐂂𖥧", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 169 },
+            { nickname: "鹿鹿 𐂂𖥧", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 546 },
+            { nickname: "喵喵", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 262 },
+            { nickname: "喵喵", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 99 },
+            { nickname: "嵐大", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "提提", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 297 },
+            { nickname: "琰", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 502 },
+            { nickname: "琰", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 198 },
+            { nickname: "菲菲", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 218 },
+            { nickname: "菲菲", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "菲fay🌲", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 253 },
+            { nickname: "塔塔", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 315 },
+            { nickname: "塔塔", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 169 },
+            { nickname: "微糖少冰", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 315 },
+            { nickname: "微糖少冰", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "溫縈", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 169 },
+            { nickname: "溫縈", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 538 },
+            { nickname: "矮矮", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 202 },
+            { nickname: "矮矮", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 169 },
+            { nickname: "綺拉", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 288 },
+            { nickname: "綺拉", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 169 },
+            { nickname: "綾", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 82 },
+            { nickname: "舞雩鳳", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 231 },
+            { nickname: "遠方", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 302 },
+            { nickname: "遠方", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 99 },
+            { nickname: "嬌(@jiaobb)", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "慕兮", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 412 },
+            { nickname: "慕兮", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "慕赫", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 349 },
+            { nickname: "慕赫", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 169 },
+            { nickname: "璇橙", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 198 },
+            { nickname: "頭牌", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 294 },
+            { nickname: "頭牌", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 169 },
+            { nickname: "默默ᰔᩚ", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 169 },
+            { nickname: "龍哥", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 252 },
+            { nickname: "殭殭江醬", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 75 },
+            { nickname: "薄荷", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 210 },
+            { nickname: "薄荷", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 198 },
+            { nickname: "鴿布琳", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 82 },
+            { nickname: "燼狐", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 408 },
+            { nickname: "燼狐", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 325 },
+            { nickname: "曦曦", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 241 },
+            { nickname: "曦曦", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "ㄅ琳", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "Aquasoda", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 271 },
+            { nickname: "Aquasoda", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 268 },
+            { nickname: "Dana", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 99 },
+            { nickname: "Elisia", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 225 },
+            { nickname: "Elisia", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 99 },
+            { nickname: "Evan", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 273 },
+            { nickname: "kekee", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 164 },
+            { nickname: "Kimi", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 246 },
+            { nickname: "Mist", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 210 },
+            { nickname: "Page. .", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 210 },
+            { nickname: "Page. .", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "Peeeeach", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 288 },
+            { nickname: "Peeeeach", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 169 },
+            { nickname: "Rio", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 294 },
+            { nickname: "Rio", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "Rong容絨", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 252 },
+            { nickname: "Rosa", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 99 },
+            { nickname: "saya.aki", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "searaia", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 99 },
+            { nickname: "Selcis", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 693 },
+            { nickname: "Selcis", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 239 },
+            { nickname: "TORU", item: "NFC 專輯賣場", url: "https://17url.cc/JfL2T", amount: 448 },
+            { nickname: "TORU", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "V", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "Yigo", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "Yoru", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 192 },
+            { nickname: "Yui", item: "NFC 專輯賣場", url: "https://17url.cc/qMCBt", amount: 276 },
+            { nickname: "Yui", item: "NOX生日應援", url: "https://17url.cc/2nf1e", amount: 99 },
+            { nickname: "Yun", item: "NOX生日應援", url: "https://17url.cc/Q5ZN5", amount: 99 }
+        ];
+
+        // 將資料按暱稱分組
+        const groupedData = data.reduce((acc, current) => {
+            if (!acc[current.nickname]) {
+                acc[current.nickname] = [];
+            }
+            acc[current.nickname].push(current);
+            return acc;
+        }, {});
+
+        const cardContainer = document.getElementById('card-container');
+        const searchInput = document.getElementById('search-input');
+
+        // 產生所有卡片
+        function renderCards(filter = '') {
+            cardContainer.innerHTML = ''; // 清空現有卡片
+            const filterText = filter.toLowerCase().trim();
+
+            for (const nickname in groupedData) {
+                if (nickname.toLowerCase().includes(filterText)) {
+                    const personCard = document.createElement('div');
+                    personCard.className = 'person-card';
+
+                    const nameHeader = document.createElement('h2');
+                    nameHeader.textContent = nickname;
+                    personCard.appendChild(nameHeader);
+
+                    const orderList = document.createElement('ul');
+                    groupedData[nickname].forEach(order => {
+                        const listItem = document.createElement('li');
+                        const link = document.createElement('a');
+                        link.href = order.url;
+                        link.textContent = `${order.item} - ${order.amount}元`;
+                        link.target = "_blank"; // 在新分頁開啟
+                        link.rel = "noopener noreferrer";
+                        listItem.appendChild(link);
+                        orderList.appendChild(listItem);
+                    });
+                    
+                    personCard.appendChild(orderList);
+                    cardContainer.appendChild(personCard);
+                }
+            }
+        }
+        
+        // 監聽搜尋框的輸入事件
+        searchInput.addEventListener('input', (e) => {
+            renderCards(e.target.value);
+        });
+
+        // 初始載入所有卡片
+        renderCards();
+
+    </script>
+
+</body>
+</html>
